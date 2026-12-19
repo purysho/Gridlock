@@ -1,0 +1,3 @@
+# LinkedIn drafts (do not auto-post)
+1. I built Gridlock — a free, open-source classroom grid game where every square shows its real vocabulary, sentence or speaking task before play starts. Teachers paste a word list, project the board, and mark spoken answers themselves. No accounts, no uploads, works offline. Try the demo: https://purysho.github.io/Gridlock/
+2. Why visible squares? Because students should choose a word they can actually say — so Gridlock never hides a question behind a blank tile. 3×3/4×4/5×5 boards, team timers, and a projector view that keeps teacher answers off the big screen.

@@ -1,0 +1,24 @@
+appId: com.purysho.gridlock
+productName: Gridlock
+directories:
+  output: release
+files:
+  - dist/**
+  - electron/**
+win:
+  target: nsis
+  artifactName: Gridlock-Windows-x64-Setup.exe
+nsis:
+  perMachine: false
+  oneClick: false
+mac:
+  target: dmg
+  category: public.app-category.education
+  artifactName: Gridlock-macOS-${arch}.dmg
+linux:
+  target: [AppImage, deb]
+  artifactName: Gridlock-Linux-x64.${ext}
+  maintainer: Purysho <maintainer@purysho.github.io>
+  category: Education
+deb:
+  artifactName: Gridlock-Linux-x64.deb

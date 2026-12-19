@@ -1,0 +1,2 @@
+# Security
+Gridlock runs fully locally; it collects no data and makes no network calls beyond loading its own static files (web) — desktop builds are fully offline. User text is rendered as text, never HTML. Imports are validated (size, schema version, prototype keys rejected) and CSV exports guard formula injection. Please report issues privately to the repository owner via GitHub private vulnerability reporting.

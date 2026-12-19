@@ -1,0 +1,2 @@
+# Accessibility
+Target WCAG 2.2 AA (design target, not certification). Visible focus outlines, `role=grid/gridcell`, live-region status announcements, team identity by shape + name + colour (never colour alone), large projector targets, text wraps without clipping, reduced-motion respected, keyboard: arrows move, Enter/Space select, U undo, P pause, F fullscreen, Esc exits projector. Manual checks still recommended at 720p/1080p and 200% zoom. Timer status is announced as text, never flashing-only.

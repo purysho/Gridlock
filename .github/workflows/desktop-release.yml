@@ -1,0 +1,78 @@
+name: Desktop Release
+on:
+  push: {tags: ['v*']}
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci
+      - run: npm run typecheck && npm test && npm run verify:contract && npm run build
+      - if: startsWith(github.ref,'refs/tags/')
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"; VER=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "$VER" ]; then echo "Tag $TAG != version $VER"; exit 1; fi
+  windows:
+    needs: gate
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci && npm run build && npx electron-builder --win --x64
+      - uses: actions/upload-artifact@v4
+        with: {name: windows, path: release/Gridlock-Windows-x64-Setup.exe}
+  macos-arm64:
+    needs: gate
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci && npm run build && npx electron-builder --mac --arm64
+      - uses: actions/upload-artifact@v4
+        with: {name: macos-arm64, path: release/Gridlock-macOS-arm64.dmg}
+  macos-x64:
+    needs: gate
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci && npm run build && npx electron-builder --mac --x64
+      - uses: actions/upload-artifact@v4
+        with: {name: macos-x64, path: release/Gridlock-macOS-x64.dmg}
+  linux:
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci && npm run build && npx electron-builder --linux --x64
+      - uses: actions/upload-artifact@v4
+        with: {name: linux-appimage, path: release/Gridlock-Linux-x64.AppImage}
+      - uses: actions/upload-artifact@v4
+        with: {name: linux-deb, path: release/Gridlock-Linux-x64.deb}
+  publish:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [windows, macos-arm64, macos-x64, linux]
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: artifacts}
+      - run: |
+          mkdir -p release
+          find artifacts -type f -exec cp {} release/ \;
+          for f in Gridlock-Windows-x64-Setup.exe Gridlock-macOS-arm64.dmg Gridlock-macOS-x64.dmg Gridlock-Linux-x64.AppImage Gridlock-Linux-x64.deb; do test -s "release/$f" || { echo "missing $f"; exit 1; }; done
+          cd release && sha256sum Gridlock-* > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then echo "Release already exists — refusing overwrite"; exit 1; fi
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+      - run: gh release create "$GITHUB_REF_NAME" release/* --title "Gridlock $GITHUB_REF_NAME" --notes "Make every square count. See README for first-launch notes. Installers are unsigned."
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}

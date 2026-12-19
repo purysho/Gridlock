@@ -1,0 +1,3 @@
+# Testing
+Unit/property: `tests/domain.test.ts` (Vitest) — exact family fixtures, deterministic shuffle, classic line wins + draw semantics, incorrect/retry/undo immutability, 4×4 no-false-partial, validator rejects corrupt games, CSV CRLF/BOM/formula guard, JSON version/prototype rejection, artifact contract. E2E: `tests/e2e.spec.ts` (Playwright against production `dist/` served by `scripts/serve-dist.mjs` at `/Gridlock/`; never the Vite dev server). Screenshots: `npm run capture:screenshots`. Contract: `npm run verify:contract`.
+Run: `npm ci && npm run typecheck && npm test && npm run build && npx playwright install --with-deps chromium && npm run test:e2e && npm run capture:screenshots && npm run package:source`
