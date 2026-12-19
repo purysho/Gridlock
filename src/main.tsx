@@ -44,6 +44,17 @@ function App(){
 
  useEffect(()=>{save('gridlock-locale',locale);document.documentElement.lang=locale},[locale]);
  useEffect(()=>{if(game)save('gridlock-game',game)},[game]);
+ // Global single-key shortcuts (U/P/F/Esc) on the play screen, on window so they still
+ // work when focus has fallen to <body> (e.g. after the marking button unmounts).
+ useEffect(()=>{
+   if(screen!=='play'||!game)return;
+   const h=(e:KeyboardEvent)=>{const el=e.target as HTMLElement;const tag=el?.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||el?.isContentEditable||e.isComposing||e.metaKey||e.ctrlKey||e.altKey)return;
+     if(e.key==='Escape'&&projector)setProjector(false);
+     else if(e.key==='u'||e.key==='U')doUndo();
+     else if(e.key==='p'||e.key==='P')setPausedTimer(p=>!p);
+     else if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen?.().catch(()=>{});};
+   window.addEventListener('keydown',h);return()=>window.removeEventListener('keydown',h);
+ });
  useEffect(()=>{save('gridlock-banks',banks)},[banks]);
  useEffect(()=>{if(seconds>0&&game?.phase==='active'&&!pausedTimer&&!projector){timerRef.current=setInterval(()=>setTimer((s)=>{if(s===undefined)return seconds;if(s<=1){clearInterval(timerRef.current);return 0}return s-1}),1000)}return()=>clearInterval(timerRef.current)},[seconds,game?.phase,pausedTimer,projector,selected]);
 
@@ -94,7 +105,7 @@ function App(){
  return <div className={'app '+(dark?'dark':'')}>
   <header>
    <div className="brand"><span className="mark" aria-hidden>▦</span><div><h1>Gridlock</h1><p>{t(locale,'tagline')}</p></div></div>
-   <nav aria-label={t(locale,'language')}>
+   <nav aria-label="Primary">
     <select aria-label={t(locale,'language')} value={locale} onChange={e=>setLocale(e.target.value as Locale)}><option value="en-GB">English (UK)</option><option value="zh-Hans">简体中文</option></select>
     <button onClick={()=>setDark(!dark)}>{dark?'☀ Light':'🌙 Dark'}</button>
     <button onClick={()=>setShowDownloads(!showDownloads)}>{t(locale,'download')}</button>
@@ -103,7 +114,7 @@ function App(){
   {showDownloads&&<section className="panel" aria-label="Downloads"><h2>Download Gridlock</h2><p className="note">Pre-release: links will work after the first <code>v1.0.0</code> tagged Release publishes. Manual workflow runs build candidate artifacts only.</p>
    <div className="pills">{ARTIFACTS.slice(0,5).map(f=><a key={f} className="pill" href={`https://github.com/purysho/Gridlock/releases/latest/download/${f}`} download>{f}</a>)}</div>
    <p className="note">Browser/PWA: use “Add to Home Screen” after first load for offline play. Desktop installs are unsigned — see README for SmartScreen / Gatekeeper / AppImage notes.</p></section>}
-  <div className="sr-live" role="status" aria-live="polite">{msg} {game&&currentTeam?`${t(locale,'nextTurn')}: ${currentTeam.name} ${SHAPE_ICON[currentTeam.shape]}`:''} {timer!==undefined?`Timer: ${timer} seconds`:''}</div>
+  <div className="sr-live" role="status" aria-live="polite" data-testid="live-status">{game&&currentTeam?`${t(locale,'nextTurn')}: ${currentTeam.name} ${SHAPE_ICON[currentTeam.shape]}`:''} {timer!==undefined?`Timer: ${timer} seconds`:''}</div>
 
   {screen==='home'&&<main>
     <section className="hero"><h2>{locale==='zh-Hans'?'把词汇、句子和任务变成可见的投影棋盘。':'Turn vocabulary, sentences and tasks into visible projector boards.'}</h2>
@@ -168,12 +179,7 @@ function App(){
     <button onClick={()=>setScreen('home')}>← Back</button>
   </main>}
 
-  {screen==='play'&&game&&<main className={projector?'projector':''} onKeyDown={(e:any)=>{
-      if((e.target as HTMLElement).tagName==='INPUT'||(e.target as HTMLElement).tagName==='TEXTAREA')return;
-      if(e.key==='Escape'&&projector)setProjector(false);
-      if(e.key==='u'||e.key==='U')doUndo(); if(e.key==='p'||e.key==='P')setPausedTimer(p=>!p);
-      if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen?.().catch(()=>{});
-    }}>
+  {screen==='play'&&game&&<main className={projector?'projector':''}>
     {msg&&<p className="msg" role="alert">{msg}</p>}
     {!projector&&<div className="toolbar row wrap">
       <button onClick={()=>setProjector(true)}>🖥 {t(locale,'projectorView')}</button>

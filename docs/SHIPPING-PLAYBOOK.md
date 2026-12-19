@@ -24,6 +24,7 @@ inside the archive; sandbox limits reported honestly, CI authoritative.
 | G3 | Download buttons 404 before first release | No `v1.0.0` tag pushed yet | Links labelled pending/pre-release; tag-only publish job refuses overwrite | Open — by design (mistake #1) |
 | G4 | Native install/signing unproven | Unsigned installers; no real-machine test | CI `--smoke` evidence only; README SmartScreen/Gatekeeper/AppImage notes | Open (mistakes #8/#16) |
 | G5 | All workflow runs failed instantly; Pages site 404 despite Pages enabled: “Invalid workflow file (Line: 2, Col: 32): Unexpected value 'pull_request:'” | Inline flow map `on: {push: {branches: [main]}, pull_request:}` — a key with no value is illegal in flow style; GitHub rejected both ci.yml AND pages.yml at parse time, so nothing ever deployed | Rewrote all three workflows in plain block YAML (no flow maps); verified no tabs and correct `on:` structure before rebuilding ZIP | Fixed — owner to re-push; Pages should deploy on green run. Lesson promoted to §12 #28 |
+| G6 | E2E 4/7 green on owner CI: (1) strict-mode violation — visible alert AND screen-reader live region both contain the message; (2) keyboard `u` never undid after Correct; (3) `getByLabel(/Language/)` matched both `<nav>` and `<select>` | (1) msg rendered twice (alert + live region); (2) after Correct the marking button unmounts, focus falls to `<body>`, and the `<main onKeyDown>` handler never fires; (3) nav and select shared the same aria-label | (1) live region carries only turn/timer status (alert owns the message); tests scope to `getByRole('alert')` exact text; (2) shortcuts moved to a window-level listener (still ignoring inputs/IME/modifiers); (3) nav labelled “Primary”, test uses `getByRole('combobox',{name:'Language',exact:true})`; score assertions scoped to the scorebar text | Fixed — typecheck/unit/build green locally; e2e authoritative on next CI push |
 
 ## 12. Mistake catalogue — Gridlock promotion
 
@@ -38,3 +39,11 @@ inside the archive; sandbox limits reported honestly, CI authoritative.
     with zero logs to debug from, and a correctly-configured Pages setting
     still 404s because nothing ever deployed. Write workflows in plain block
     style; check the Actions error line before suspecting repo settings.
+29. **Playwright strict mode finds every duplicate of your text.** An alert, a
+    live region, a scorebar and a heading can all contain overlapping strings,
+    and `getByText(/…/)` resolves to several → hard failure that looks like an
+    app bug. *Prevention:* one owner per message (live region must not repeat
+    the alert), and scope assertions (`getByRole('alert')`, exact text,
+    `getByTestId`, `getByRole('combobox', {exact:true})`). Also: a keyboard
+    shortcut bound to `<main onKeyDown>` dies when focus resets to `<body>`
+    after a button unmounts — register single-key shortcuts on `window`.

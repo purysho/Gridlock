@@ -22,18 +22,18 @@ test('landing + demo: all nine squares visible before play, claim, undo, project
   await page.getByRole('gridcell', { name: /grandpa/ }).click();
   await expect(page.getByText(/Selected:/)).toBeVisible();
   await page.getByRole('button', { name: /Correct/ }).click();
-  await expect(page.getByText(/Team A: 1/)).toBeVisible();
-  await expect(page.getByText(/Next turn: Team B/)).toBeVisible();
+  await expect(page.getByText('✕ Team A: 1', { exact: false })).toBeVisible();
+  await expect(page.getByTestId('live-status')).toContainText('Next turn: Team B');
 
   // Undo restores the square and the turn, content unchanged.
   await page.getByRole('button', { name: /Undo/ }).click();
-  await expect(page.getByText(/Team A: 0/)).toBeVisible();
+  await expect(page.getByText('✕ Team A: 0', { exact: false })).toBeVisible();
   await expect(page.getByRole('gridcell', { name: /grandpa/ })).toBeVisible();
 
   // Incorrect leaves the square available with the same text.
   await page.getByRole('gridcell', { name: /grandpa/ }).click();
   await page.getByRole('button', { name: /Incorrect/ }).click();
-  await expect(page.getByText(/Left available/)).toBeVisible();
+  await expect(page.getByRole('alert').getByText('Left available — content unchanged.', { exact: true })).toBeVisible();
   await expect(page.getByRole('gridcell', { name: /grandpa/ })).toBeEnabled();
 
   // Projector view: teacher answer guidance must not be in the DOM at all.
@@ -79,14 +79,14 @@ test('keyboard: arrows move focus, Enter selects, U undoes', async ({ page }) =>
   await page.keyboard.press('Enter');
   await expect(page.getByText(/Selected:/)).toBeVisible();
   await page.getByRole('button', { name: /Correct/ }).click();
-  await expect(page.getByText(/Team A: 1/)).toBeVisible();
+  await expect(page.getByText('✕ Team A: 1', { exact: false })).toBeVisible();
   await page.keyboard.press('u');
-  await expect(page.getByText(/Team A: 0/)).toBeVisible();
+  await expect(page.getByText('✕ Team A: 0', { exact: false })).toBeVisible();
 });
 
 test('language toggle switches UI to Simplified Chinese and persists after reload', async ({ page }) => {
   await page.goto('/');
-  await page.getByLabel(/Language/).selectOption('zh-Hans');
+  await page.getByRole('combobox', { name: 'Language', exact: true }).selectOption('zh-Hans');
   await page.getByRole('button', { name: /试玩演示游戏/ }).first().click();
   await expect(page.getByRole('gridcell', { name: /grandpa/ })).toBeVisible();
   await page.reload();
