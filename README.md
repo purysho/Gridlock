@@ -1,5 +1,7 @@
 # Gridlock
 
+![Gridlock hero — a visible 3×3 classroom board: grandpa, grandma, uncle, aunt, cousin, father, mother, brother, sister](public/icons/social-preview.svg)
+
 **Make every square count.** A free, open-source, content-first classroom grid-game studio: paste vocabulary, target sentences and speaking tasks once, then play tic-tac-toe on boards where **every square shows its real content before the game starts** — students choose what they can see, answer aloud, and the teacher awards the square.
 
 ▶ [Open the live app](https://purysho.github.io/Gridlock/)

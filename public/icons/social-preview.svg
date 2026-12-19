@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#14263D"/>
+  <rect x="40" y="40" width="1520" height="820" rx="28" fill="#0F1E33"/>
+  <!-- brand mark: grid + cross -->
+  <g transform="translate(90,70)">
+    <rect width="120" height="120" rx="18" fill="#58C5CF"/>
+    <path d="M28 60h64M60 28v64" stroke="#14263D" stroke-width="12" stroke-linecap="round"/>
+    <path d="M20 20h80M20 100h80M20 20v80M100 20v80" stroke="#14263D" stroke-width="5" opacity="0.35"/>
+  </g>
+  <text x="240" y="130" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="bold" fill="#FFFFFF">Gridlock</text>
+  <text x="242" y="180" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#F1BC69">Make every square count.</text>
+  <text x="90" y="245" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#CFE6F5">Every square shows its real word, sentence or task.</text>
+
+  <!-- classroom board 3x3 -->
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="bold">
+    <rect x="430" y="290" width="740" height="540" fill="#111111"/>
+    <!-- row 1 -->
+    <rect x="438" y="298" width="240" height="168" fill="#DFF0D8"/><text x="558" y="398" text-anchor="middle" font-size="42" fill="#000">grandpa</text>
+    <rect x="682" y="298" width="240" height="168" fill="#FFF6E5"/><text x="802" y="398" text-anchor="middle" font-size="42" fill="#000">grandma</text>
+    <rect x="926" y="298" width="240" height="168" fill="#DFF0D8"/><text x="1046" y="398" text-anchor="middle" font-size="46" fill="#000">uncle</text>
+    <!-- row 2 -->
+    <rect x="438" y="470" width="240" height="168" fill="#FFF6E5"/><text x="558" y="570" text-anchor="middle" font-size="46" fill="#000">aunt</text>
+    <rect x="682" y="470" width="240" height="168" fill="#DFF0D8"/><text x="802" y="570" text-anchor="middle" font-size="42" fill="#000">cousin</text>
+    <rect x="926" y="470" width="240" height="168" fill="#FFF6E5"/><text x="1046" y="570" text-anchor="middle" font-size="42" fill="#000">father</text>
+    <!-- row 3 -->
+    <rect x="438" y="642" width="240" height="168" fill="#DFF0D8"/><text x="558" y="742" text-anchor="middle" font-size="42" fill="#000">mother</text>
+    <rect x="682" y="642" width="240" height="168" fill="#FFF6E5"/><text x="802" y="742" text-anchor="middle" font-size="42" fill="#000">brother</text>
+    <rect x="926" y="642" width="240" height="168" fill="#DFF0D8"/><text x="1046" y="742" text-anchor="middle" font-size="42" fill="#000">sister</text>
+  </g>
+  <!-- claimed badge in corner of uncle cell (never over the word) -->
+  <circle cx="1136" cy="328" r="20" fill="#C0392B"/><text x="1136" y="338" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#FFFFFF">○</text>
+  <text x="90" y="430" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#A6A5E3">Teacher marks</text>
+  <text x="90" y="468" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#FFFFFF">Correct · Try again</text>
+  <text x="90" y="502" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#FFFFFF">Incorrect · Skip</text>
+  <text x="90" y="560" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#CFE6F5">Projector-first · Offline</text>
+  <text x="90" y="595" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#CFE6F5">English / 简体中文</text>
+  <text x="1510" y="872" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#F1BC69">purysho.github.io/Gridlock</text>
+  <text x="90" y="855" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#8FA8BF">Free · Open source (MIT) · No accounts · No tracking · by Purysho</text>
+</svg>
