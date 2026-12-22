@@ -65,3 +65,8 @@ npx playwright install --with-deps chromium && npm run test:e2e
 ```
 
 Licence: MIT · © Purysho (Oliver Mclennan)
+
+<!-- purysho-education-collection -->
+## Purysho education collection
+
+Explore the [classroom tool catalogue](https://purysho.github.io/#tools) and [developer portfolio](https://github.com/purysho). Consult this repository's licence, release notes and limitations before deployment.
